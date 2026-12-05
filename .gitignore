@@ -1,0 +1,28 @@
+# .NET / Visual Studio / VS Code
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+TestResults/
+coverage/
+publish/
+appsettings.Local.json
+
+# Node.js / Vite Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+!.env.example
+.env.production.local
+.env.development.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

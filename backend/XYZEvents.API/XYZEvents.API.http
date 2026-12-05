@@ -1,0 +1,6 @@
+@XYZEvents.API_HostAddress = http://localhost:5178
+
+GET {{XYZEvents.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

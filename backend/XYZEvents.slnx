@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="XYZEvents.API/XYZEvents.API.csproj" />
+  <Project Path="XYZEvents.Application/XYZEvents.Application.csproj" />
+  <Project Path="XYZEvents.Domain/XYZEvents.Domain.csproj" />
+  <Project Path="XYZEvents.Infrastructure/XYZEvents.Infrastructure.csproj" />
+  <Project Path="XYZEvents.Tests/XYZEvents.Tests.csproj" />
+</Solution>

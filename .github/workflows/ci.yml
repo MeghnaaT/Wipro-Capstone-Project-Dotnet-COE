@@ -1,0 +1,51 @@
+name: XYZ Events CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-test:
+    name: Backend & Frontend CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          cache: true
+          cache-dependency-path: backend/**/*.csproj
+
+      - name: Restore NuGet packages
+        run: dotnet restore backend/XYZEvents.slnx
+
+      - name: Build backend (Release)
+        run: dotnet build backend/XYZEvents.slnx --no-restore --configuration Release
+
+      - name: Run xUnit tests (Release)
+        run: dotnet test backend/XYZEvents.slnx --no-build --configuration Release --verbosity normal
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: frontend/xyz-events-client/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend/xyz-events-client
+        run: npm ci
+
+      - name: Build React frontend
+        working-directory: frontend/xyz-events-client
+        run: npm run build
